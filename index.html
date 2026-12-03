@@ -391,7 +391,26 @@ function removePhotos() {
   render();
   log(selected.length + " preview photos removed.");
 }
+function galleryDeletionHelp() {
+  const selected = photos.filter(p => p.selected);
 
+  if (!selected.length) {
+    alert("Select photos first.");
+    return;
+  }
+
+  alert(
+    "To delete original photos from Android Gallery:\n\n" +
+    "1. Open your phone's Gallery app.\n" +
+    "2. Find and select the same " + selected.length + " photo(s).\n" +
+    "3. Tap Delete and review the confirmation.\n" +
+    "4. Confirm only if you are sure.\n\n" +
+    "MediaLink cannot directly delete Gallery originals from a normal website. " +
+    "Removing previews here does not affect originals."
+  );
+
+  log("Displayed manual Gallery deletion instructions.");
+}
 function pairDevice() {
   alert("Secure device pairing will be added later.");
 }
