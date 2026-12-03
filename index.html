@@ -380,7 +380,8 @@ function removePhotos() {
 
   if (!confirm(
     "Remove " + selected.length +
-    " selected photos from this demo preview?"
+" selected photos from MediaLink preview only?\n\n" +
+"Original photos in your phone Gallery will NOT be deleted."
   )) return;
 
   selected.forEach(p => URL.revokeObjectURL(p.url));
